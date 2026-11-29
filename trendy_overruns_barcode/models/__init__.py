@@ -1,1 +1,1 @@
-﻿from . import variant_code
+from . import variant_code
