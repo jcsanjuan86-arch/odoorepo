@@ -1,6 +1,6 @@
 {
     "name": "Autoboutique Vehicle Operations",
-    "version": "19.0.1.20.0",
+    "version": "19.0.1.21.0",
     "summary": "Vehicle acquisition, inspection, repair, materials, and detailing",
     "author": "Prime Auto Boutique",
     "category": "Inventory",
@@ -21,6 +21,7 @@
         "views/financing_views.xml",
         "views/inventory_status_views.xml",
         "report/qc_checklist_report.xml",
+        "views/purchase_vehicle_views.xml",
     ],
     "assets": {
         "web.assets_backend": [

@@ -174,6 +174,12 @@ class TestVehicleAutomation(TransactionCase):
         other_company = self.env["res.company"].create({"name": "Automation Parts Other Company"})
         mrf.with_context(allowed_company_ids=[other_company.id, self.company.id]).action_approve_request()
         self.assertEqual(mrf.purchase_order_id.order_line.price_unit, 950)
+        order = mrf.purchase_order_id
+        self.assertEqual(order.ab_vehicle_id, vehicle, "The parts PO knows which car it is for")
+        self.assertTrue(order.ab_uses_vehicles)
+        html = self.env["ir.actions.report"]._render_qweb_html("purchase.report_purchasequotation", order.ids)[0].decode()
+        self.assertIn("ab_vehicle", html, "The RFQ prints the car")
+        self.assertIn(vehicle._ab_unit_label(), html)
         mrf.purchase_order_id.button_cancel()
 
         repair.state = "done"

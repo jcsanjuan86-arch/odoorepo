@@ -457,6 +457,7 @@ class MRF(models.Model):
                     "partner_id": mrf.vendor_id.id,
                     "company_id": mrf.company_id.id,
                     "origin": "%s / %s" % (mrf.name, mrf.vehicle_id.name),
+                    "ab_vehicle_id": mrf.vehicle_id.id,
                     "order_line": [(0, 0, {
                         "product_id": line.product_id.id,
                         "product_qty": line.quantity,

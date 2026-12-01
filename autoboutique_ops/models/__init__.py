@@ -8,3 +8,4 @@ from . import qc_checklist
 from . import repair_flow
 from . import autofill
 from . import inventory_status
+from . import purchase_vehicle
