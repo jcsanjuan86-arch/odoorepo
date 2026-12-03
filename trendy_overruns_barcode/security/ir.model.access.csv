@@ -1,0 +1,4 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_branch_product_template,branch.product.template,product.model_product_template,group_branch_product_barcode,1,1,0,1
+access_branch_product_product,branch.product.product,product.model_product_product,group_branch_product_barcode,1,1,0,1
+access_branch_variant_code,branch.variant.code,trendy_overruns_import.model_trendy_overruns_variant_code,group_branch_product_barcode,1,1,1,1

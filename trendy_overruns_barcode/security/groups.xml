@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="group_branch_product_barcode" model="res.groups">
+        <field name="name">Branch: Product Barcodes and Delete</field>
+        <field name="comment">Can add or change product and variant barcodes and delete products. Cannot create products or change anything else.</field>
+    </record>
+</odoo>
