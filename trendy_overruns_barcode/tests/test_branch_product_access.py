@@ -24,5 +24,8 @@ class TestBranchProductAccess(TransactionCase):
             tmpl.list_price = 1
         with self.assertRaises(AccessError):
             self.env["product.template"].with_user(self.branch).create({"name": "Not allowed"})
+        tmpl.active = False
+        self.assertFalse(self.template.active, "Branch accounts can archive")
+        tmpl.active = True
         tmpl.unlink()
         self.assertFalse(self.template.exists())

@@ -1,8 +1,9 @@
 from odoo import _, models
 from odoo.exceptions import AccessError
 
-# What the branch accounts may change on a product: its barcodes, nothing else.
-BRANCH_FIELDS = {"barcode", "disloq_code_ids"}
+# What the branch accounts may change on a product: its barcodes, and archive it
+# (Odoo refuses to delete a POS product while a register is open).
+BRANCH_FIELDS = {"barcode", "disloq_code_ids", "active"}
 
 
 def _check_branch_write(records, vals):
