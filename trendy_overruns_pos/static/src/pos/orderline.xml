@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates id="template" xml:space="preserve">
+    <t t-name="trendy_overruns_pos.Orderline" t-inherit="point_of_sale.Orderline" t-inherit-mode="extension">
+        <xpath expr="//li[@t-if='vals.discount']" position="replace">
+            <li t-if="vals.discount" class="price-per-unit">
+                <i class="fa fa-tag pe-1"/><em t-esc="line.toDiscountLabel"/> discount off on <t t-esc="vals.noDiscountPrice"/>
+            </li>
+        </xpath>
+    </t>
+</templates>
