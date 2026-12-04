@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates id="template" xml:space="preserve">
+    <t t-name="trendy_overruns_pos.PesoDiscountButtons">
+        <button t-foreach="toPesoDiscounts" t-as="amount" t-key="amount"
+                t-attf-class="btn btn-secondary btn-lg text-truncate to-peso-discount {{ extraClass or '' }}"
+                t-on-click="() => this.toApplyPesoDiscount(amount)">
+            ₱<t t-esc="amount"/> off
+        </button>
+        <button t-attf-class="btn btn-secondary btn-lg text-truncate to-peso-discount-manual {{ extraClass or '' }}"
+                t-on-click="() => this.toManualPesoDiscount()">
+            <i class="fa fa-tag me-1"/>Discount ₱
+        </button>
+    </t>
+
+    <t t-name="trendy_overruns_pos.ControlButtons" t-inherit="point_of_sale.ControlButtons" t-inherit-mode="extension">
+        <xpath expr="//SelectPartnerButton" position="after">
+            <t t-if="!props.showRemainingButtons and !this.pos.isSmallProductScreen">
+                <t t-call="trendy_overruns_pos.PesoDiscountButtons"/>
+            </t>
+        </xpath>
+        <xpath expr="//div[hasclass('control-buttons-modal')]" position="inside">
+            <t t-if="this.pos.isSmallProductScreen">
+                <t t-call="trendy_overruns_pos.PesoDiscountButtons"/>
+            </t>
+        </xpath>
+    </t>
+</templates>

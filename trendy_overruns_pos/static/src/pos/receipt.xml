@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates id="template" xml:space="preserve">
+    <t t-name="trendy_overruns_pos.ReceiptHeader" t-inherit="point_of_sale.ReceiptHeader" t-inherit-mode="extension">
+        <xpath expr="//img[hasclass('pos-receipt-logo')]" position="after">
+            <div t-if="order.config.to_store_name or order.config.to_store_address" class="to-receipt-store text-center pt-2">
+                <div t-if="order.config.to_store_name" class="fw-bolder" t-esc="order.config.to_store_name"/>
+                <div t-if="order.config.to_store_address" style="white-space:pre-line; font-size: 80%;" t-esc="order.config.to_store_address"/>
+            </div>
+        </xpath>
+        <xpath expr="//div[hasclass('cashier')]/div" position="replace">
+            <div>Cashier: <t t-esc="order.getCashierName()"/></div>
+        </xpath>
+    </t>
+
+    <t t-name="trendy_overruns_pos.OrderReceipt" t-inherit="point_of_sale.OrderReceipt" t-inherit-mode="extension">
+        <xpath expr="//ReceiptHeader" position="before">
+            <div t-if="order.toIsRefund" class="to-receipt-refunded text-center fw-bolder fs-3 border border-2 border-dark py-1 mb-2">REFUNDED</div>
+        </xpath>
+        <xpath expr="//OrderDisplay" position="after">
+            <div class="to-receipt-total-qty d-flex pt-2 fw-bolder">
+                <span>Total Qty</span>
+                <span class="ms-auto font-monospace" t-esc="order.toTotalQty"/>
+            </div>
+        </xpath>
+        <xpath expr="//div[hasclass('before-footer')]" position="before">
+            <div t-if="order.config.to_return_policy and !order.toIsRefund" class="to-receipt-return text-center pt-3" style="font-size: 80%;">
+                <div style="white-space:pre-line" t-esc="order.config.to_return_policy"/>
+                <img t-if="toReturnQr" t-att-src="toReturnQr" class="to-receipt-return-qr mt-2" style="width: 120px; height: 120px;" alt="Return QR"/>
+                <div t-esc="order.pos_reference"/>
+            </div>
+        </xpath>
+    </t>
+</templates>
