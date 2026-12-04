@@ -1,6 +1,6 @@
 from odoo.tests.common import TransactionCase, tagged
 
-from ..hooks import PROGRAM, _link_branches, _setup_cashback
+from ..hooks import PROGRAM, _hide_invoice_qr, _link_branches, _setup_cashback
 
 
 @tagged("post_install", "-at_install")
@@ -33,3 +33,9 @@ class TestOverrunsPosSetup(TransactionCase):
         for config in configs:
             self.assertEqual(config.trusted_config_ids, configs - config)
         self.assertIn("barcode", configs[0].to_return_policy)
+
+    def test_invoice_qr_hidden(self):
+        company = self.env.company
+        company.point_of_sale_use_ticket_qr_code = True
+        _hide_invoice_qr(company)
+        self.assertFalse(company.point_of_sale_use_ticket_qr_code)

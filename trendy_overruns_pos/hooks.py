@@ -29,6 +29,7 @@ def post_init_hook(env):
         config.write(vals)
     _discount_precision(env)
     _link_branches(configs)
+    _hide_invoice_qr(company)
     if configs:
         _setup_cashback(env, company, configs)
 
@@ -74,3 +75,9 @@ def _link_branches(configs):
 def _barcode_policy_text(configs):
     for config in configs.filtered(lambda c: c.to_return_policy and "QR code" in c.to_return_policy):
         config.to_return_policy = config.to_return_policy.replace("QR code", "barcode")
+
+
+def _hide_invoice_qr(company):
+    """Overruns receipts carry only the receipt barcode, not Odoo's "Need an invoice?" QR code."""
+    if company and company.point_of_sale_use_ticket_qr_code:
+        company.point_of_sale_use_ticket_qr_code = False
