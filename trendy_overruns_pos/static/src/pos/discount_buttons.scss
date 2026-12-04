@@ -1,0 +1,4 @@
+// The discount buttons sit on their own row above the usual control buttons.
+.control-buttons:has(> .to-peso-row) {
+    flex-wrap: wrap;
+}
