@@ -11,6 +11,6 @@ patch(PosOrderline.prototype, {
         if (Math.abs(discount - Math.round(discount)) < 1e-6) {
             return `${Math.round(discount)}%`;
         }
-        return `₱${((this.priceUnitInclNoDiscount * discount) / 100).toFixed(2)}`;
+        return `₱${Math.abs((this.priceUnitInclNoDiscount * discount) / 100).toFixed(2)}`;
     },
 });
