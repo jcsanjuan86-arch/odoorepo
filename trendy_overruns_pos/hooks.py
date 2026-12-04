@@ -28,6 +28,7 @@ def post_init_hook(env):
             vals.update(to_store_name="%s – %s" % (STORE, branch), to_store_address=address)
         config.write(vals)
     _discount_precision(env)
+    _link_branches(configs)
     if configs:
         _setup_cashback(env, company, configs)
 
@@ -60,3 +61,16 @@ def _discount_precision(env):
     precision = env.ref("product.decimal_discount", raise_if_not_found=False)
     if precision and precision.digits < 6:
         precision.digits = 6
+
+
+def _link_branches(configs):
+    """Every Overruns register can find (and exchange) receipts printed at the other branches."""
+    for config in configs:
+        others = configs - config
+        if others - config.trusted_config_ids:
+            config.trusted_config_ids = [(4, other.id) for other in others]
+
+
+def _barcode_policy_text(configs):
+    for config in configs.filtered(lambda c: c.to_return_policy and "QR code" in c.to_return_policy):
+        config.to_return_policy = config.to_return_policy.replace("QR code", "barcode")

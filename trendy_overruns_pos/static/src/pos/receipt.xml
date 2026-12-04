@@ -25,7 +25,7 @@
         <xpath expr="//div[hasclass('before-footer')]" position="before">
             <div t-if="order.config.to_return_policy and !order.toIsRefund" class="to-receipt-return text-center pt-3" style="font-size: 80%;">
                 <div style="white-space:pre-line" t-esc="order.config.to_return_policy"/>
-                <img t-if="toReturnQr" t-att-src="toReturnQr" class="to-receipt-return-qr mt-2" style="width: 120px; height: 120px;" alt="Return QR"/>
+                <img t-if="toReturnBarcode" t-att-src="toReturnBarcode" class="to-receipt-return-barcode mt-2" style="width: 85%; height: 50px;" alt="Receipt barcode"/>
                 <div t-esc="order.pos_reference"/>
             </div>
         </xpath>

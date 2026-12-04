@@ -1,6 +1,6 @@
 from odoo.tests.common import TransactionCase, tagged
 
-from ..hooks import PROGRAM, _setup_cashback
+from ..hooks import PROGRAM, _link_branches, _setup_cashback
 
 
 @tagged("post_install", "-at_install")
@@ -26,3 +26,10 @@ class TestOverrunsPosSetup(TransactionCase):
         config = self.env["pos.config"].create({"name": "Overruns Default Test"})
         self.assertIn("7 days", config.to_return_policy)
         self.assertEqual(config.to_peso_discounts, "20,30,50")
+
+    def test_branches_see_each_others_receipts(self):
+        configs = self.env["pos.config"].create([{"name": "Overruns A"}, {"name": "Overruns B"}, {"name": "Overruns C"}])
+        _link_branches(configs)
+        for config in configs:
+            self.assertEqual(config.trusted_config_ids, configs - config)
+        self.assertIn("barcode", configs[0].to_return_policy)

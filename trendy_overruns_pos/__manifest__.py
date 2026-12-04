@@ -1,6 +1,6 @@
 {
     "name": "Trendy Overruns POS",
-    "version": "19.0.1.0.0",
+    "version": "19.0.1.0.1",
     "summary": "Peso discounts, cashback points and branch receipts for the Overruns registers",
     "author": "Trendy Overruns Boutique",
     "category": "Sales/Point of Sale",
