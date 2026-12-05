@@ -1,6 +1,6 @@
 from odoo.tests.common import TransactionCase, tagged
 
-from ..hooks import PROGRAM, _hide_invoice_qr, _link_branches, _setup_cashback
+from ..hooks import PROGRAM, _hide_invoice_qr, _setup_cashback, _unlink_branches
 
 
 @tagged("post_install", "-at_install")
@@ -27,11 +27,12 @@ class TestOverrunsPosSetup(TransactionCase):
         self.assertIn("7 days", config.to_return_policy)
         self.assertEqual(config.to_peso_discounts, "20,30,50")
 
-    def test_branches_see_each_others_receipts(self):
+    def test_branch_lists_only_own_sales_but_lookup_reaches_all(self):
         configs = self.env["pos.config"].create([{"name": "Overruns A"}, {"name": "Overruns B"}, {"name": "Overruns C"}])
-        _link_branches(configs)
-        for config in configs:
-            self.assertEqual(config.trusted_config_ids, configs - config)
+        configs[0].trusted_config_ids = configs[1:]
+        _unlink_branches(configs)
+        self.assertFalse(configs[0].trusted_config_ids, "Normal paid-orders list stays per branch")
+        self.assertEqual(configs[0]._to_lookup_configs() & configs, configs, "Receipt lookup reaches every branch")
         self.assertIn("barcode", configs[0].to_return_policy)
 
     def test_invoice_qr_hidden(self):

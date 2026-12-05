@@ -28,7 +28,7 @@ def post_init_hook(env):
             vals.update(to_store_name="%s – %s" % (STORE, branch), to_store_address=address)
         config.write(vals)
     _discount_precision(env)
-    _link_branches(configs)
+    _unlink_branches(configs)
     _hide_invoice_qr(company)
     if configs:
         _setup_cashback(env, company, configs)
@@ -64,12 +64,13 @@ def _discount_precision(env):
         precision.digits = 6
 
 
-def _link_branches(configs):
-    """Every Overruns register can find (and exchange) receipts printed at the other branches."""
+def _unlink_branches(configs):
+    """Each register lists only its own sales; receipt-number lookups reach the other branches instead
+    (see pos.order.search_paid_order_ids)."""
     for config in configs:
-        others = configs - config
-        if others - config.trusted_config_ids:
-            config.trusted_config_ids = [(4, other.id) for other in others]
+        shared = config.trusted_config_ids & (configs - config)
+        if shared:
+            config.trusted_config_ids = [(3, other.id) for other in shared]
 
 
 def _barcode_policy_text(configs):
