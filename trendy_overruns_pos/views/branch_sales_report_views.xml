@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="trendy_branch_sales_report_view_form" model="ir.ui.view">
+        <field name="name">trendy.branch.sales.report.form</field>
+        <field name="model">trendy.branch.sales.report</field>
+        <field name="arch" type="xml">
+            <form string="Branch Sales Report">
+                <p class="text-muted">
+                    Daily and weekly sales per branch by payment method (Cash, Credit, Debit, E-wallet),
+                    with refunds, cashback/discounts, deposited (cash) and online amounts. Downloads an Excel file.
+                </p>
+                <group>
+                    <group>
+                        <field name="date_from" string="From"/>
+                        <field name="date_to" string="To"/>
+                    </group>
+                    <group>
+                        <field name="config_ids" widget="many2many_tags" options="{'no_create': True}"/>
+                    </group>
+                </group>
+                <footer>
+                    <button name="action_export" string="Download Excel" type="object" class="btn-primary"/>
+                    <button string="Cancel" special="cancel" class="btn-secondary"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="trendy_branch_sales_report_action" model="ir.actions.act_window">
+        <field name="name">Branch Sales Report (Excel)</field>
+        <field name="res_model">trendy.branch.sales.report</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+    <menuitem id="trendy_branch_sales_report_menu_pos"
+              name="Branch Sales (Excel)"
+              parent="point_of_sale.menu_point_rep"
+              action="trendy_branch_sales_report_action"
+              groups="point_of_sale.group_pos_manager,account.group_account_invoice"
+              sequence="90"/>
+</odoo>

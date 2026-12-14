@@ -1,0 +1,3 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_trendy_branch_sales_report_manager,trendy.branch.sales.report manager,model_trendy_branch_sales_report,point_of_sale.group_pos_manager,1,1,1,1
+access_trendy_branch_sales_report_account,trendy.branch.sales.report accounting,model_trendy_branch_sales_report,account.group_account_invoice,1,1,1,1
